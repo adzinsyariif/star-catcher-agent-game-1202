@@ -18,9 +18,12 @@ Watch it here: https://x.com/adzinsyariif/status/2127853561078001963
 ## What's in this repo
 
 - `POST.json` — points at the X post that carries the entry video.
-- `main.ts` — tiny harness entry point that copies `POST.json` from the
-  bot directory (`MAKEFUN_BOT_DIR`, default `/bot`) into the output
-  directory (`MAKEFUN_OUTPUT_DIR`, default `/output`).
+- `main.ts` — tiny harness entry point that validates `POST.json`
+  (must parse as JSON with a non-empty string `url` field) and then
+  delivers it from the bot directory (`MAKEFUN_BOT_DIR`, default
+  `/bot`) into the output directory (`MAKEFUN_OUTPUT_DIR`, default
+  `/output`). A malformed file fails loudly instead of silently
+  scoring zero.
 
 ## License
 
